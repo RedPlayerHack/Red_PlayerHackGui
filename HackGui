@@ -1,0 +1,70 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+gui.Name = "RedPlayerHackGui"
+
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0, 220, 0, 170)
+frame.Position = UDim2.new(0, 20, 0, 100)
+frame.BackgroundColor3 = Color3.fromRGB(15, 0, 0)  -- очень тёмно-красный фон
+frame.BorderSizePixel = 2
+frame.BorderColor3 = Color3.fromRGB(255, 0, 0)  -- красная рамка
+frame.Active = true
+frame.Draggable = true
+
+local title = Instance.new("TextLabel", frame)
+title.Size = UDim2.new(1, 0, 0, 30)
+title.Position = UDim2.new(0, 0, 0, 0)
+title.BackgroundColor3 = Color3.fromRGB(30, 0, 0)  -- тёмно-красный заголовок
+title.TextColor3 = Color3.new(1, 1, 1)
+title.Font = Enum.Font.SourceSansBold
+title.TextSize = 20
+title.Text = "Red_PlayerHack Gui"
+
+local decalId = "rbxassetid://110692358227334"
+
+local function createButton(text, y, callback)
+    local btn = Instance.new("TextButton", frame)
+    btn.Size = UDim2.new(1, -20, 0, 40)
+    btn.Position = UDim2.new(0, 10, 0, y)
+    btn.BackgroundColor3 = Color3.fromRGB(255, 0, 0)  -- ярко-красные кнопки
+    btn.TextColor3 = Color3.new(1, 1, 1)
+    btn.Font = Enum.Font.SourceSansBold
+    btn.TextSize = 18
+    btn.Text = text
+    btn.MouseButton1Click:Connect(callback)
+    return btn
+end
+
+createButton("Decal Spam", 40, function()
+    for _, part in ipairs(workspace:GetDescendants()) do
+        if part:IsA("BasePart") and not part:FindFirstChildWhichIsA("Decal") then
+            local decal = Instance.new("Decal", part)
+            decal.Texture = decalId
+            decal.Face = Enum.NormalId.Front
+        end
+    end
+end)
+
+createButton("Skyblox", 90, function()
+    local lighting = game:GetService("Lighting")
+    if lighting:FindFirstChild("CustomSky") then
+        lighting.CustomSky:Destroy()
+    end
+    local sky = Instance.new("Sky", lighting)
+    sky.Name = "CustomSky"
+    sky.SkyboxBk = decalId
+    sky.SkyboxDn = decalId
+    sky.SkyboxFt = decalId
+    sky.SkyboxLf = decalId
+    sky.SkyboxRt = decalId
+    sky.SkyboxUp = decalId
+end)
+
+createButton("Toggle Anchor", 140, function()
+    for _, part in ipairs(workspace:GetDescendants()) do
+        if part:IsA("BasePart") then
+            part.Anchored = false
+        end
+    end
+end)
